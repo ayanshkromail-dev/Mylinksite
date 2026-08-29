@@ -1,0 +1,310 @@
+@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Cabinet Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --background: 210 20% 98%;
+  --foreground: 220 20% 10%;
+  --muted-foreground: 220 10% 40%;
+  --primary: 195 100% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 15% 92%;
+  --secondary-foreground: 220 20% 10%;
+  --muted: 220 12% 94%;
+  --accent: 195 100% 40%;
+  --accent-foreground: 0 0% 100%;
+  --border: 220 14% 85%;
+  --input: 220 14% 85%;
+  --ring: 195 100% 40%;
+  --card: 210 20% 98%;
+  --card-foreground: 220 20% 10%;
+  --radius: 0.75rem;
+
+  --glow-color: rgba(0, 160, 220, 0.2);
+  --video-overlay: rgba(255, 255, 255, 0.7);
+}
+
+.dark {
+  --background: 220 18% 7%;
+  --foreground: 0 0% 97%;
+  --muted-foreground: 220 8% 60%;
+  --primary: 195 100% 55%;
+  --primary-foreground: 220 18% 7%;
+  --secondary: 220 15% 13%;
+  --secondary-foreground: 0 0% 97%;
+  --muted: 220 12% 11%;
+  --accent: 195 100% 55%;
+  --accent-foreground: 220 18% 7%;
+  --border: 220 14% 18%;
+  --input: 220 14% 18%;
+  --ring: 195 100% 55%;
+  --card: 220 18% 9%;
+  --card-foreground: 0 0% 97%;
+
+  --glow-color: rgba(0, 210, 255, 0.15);
+  --video-overlay: rgba(0, 0, 0, 0.55);
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground font-body;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.25);
+}
+
+/* ---------- Liquid Glass ---------- */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dark .liquid-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(0, 160, 220, 0.15) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark .liquid-glass::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(0, 210, 255, 0.08) 100%
+  );
+}
+
+/* ---------- Gradient flow text ---------- */
+.gradient-flow-text {
+  background-size: 200% 200%;
+  background-image: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    #7dd8ff 35%,
+    hsl(var(--primary)) 70%,
+    #7dd8ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Scan line overlay ---------- */
+.scan-line-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.scan-line-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsl(var(--primary) / 0.06),
+    transparent
+  );
+}
+
+/* ---------- Keyframes & animation classes (respect reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0px 0px var(--glow-color);
+    }
+    50% {
+      box-shadow: 0 0 32px 6px var(--glow-color);
+    }
+  }
+
+  @keyframes scan-line {
+    0% {
+      transform: translateY(-100vh);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  @keyframes glitch {
+    0%, 100% {
+      clip-path: inset(0 0 0 0);
+      transform: translate(0, 0);
+    }
+    20% {
+      clip-path: inset(20% 0 60% 0);
+      transform: translate(-2px, 1px);
+    }
+    40% {
+      clip-path: inset(60% 0 10% 0);
+      transform: translate(2px, -1px);
+    }
+    60% {
+      clip-path: inset(10% 0 70% 0);
+      transform: translate(-1px, 2px);
+    }
+    80% {
+      clip-path: inset(70% 0 5% 0);
+      transform: translate(1px, -2px);
+    }
+  }
+
+  @keyframes float-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gradient-flow {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes counter-bounce {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes cursor-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .animate-fade-rise {
+    animation: fade-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  .animate-scan-line {
+    animation: scan-line 6s linear infinite;
+  }
+  .animate-glitch {
+    animation: glitch 0.6s steps(2, jump-none) infinite;
+  }
+  .animate-float-up {
+    animation: float-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-gradient-flow {
+    animation: gradient-flow 6s ease infinite;
+  }
+  .animate-counter-bounce {
+    animation: counter-bounce 0.4s ease-out;
+  }
+  .animate-slide-in-left {
+    animation: slide-in-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-cursor-blink {
+    animation: cursor-blink 1s step-end infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-float-up,
+  .animate-slide-in-left {
+    opacity: 1;
+    transform: none;
+  }
+}
